@@ -59,3 +59,7 @@ This prototype does not perform OCR. Scanned PDFs or image-only pages will inclu
 ```text
 [No extractable text found on this page.]
 ```
+
+## License
+
+MIT License. See `LICENSE` for details.
