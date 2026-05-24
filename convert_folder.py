@@ -8,14 +8,15 @@ import fitz
 
 
 # Edit these paths before running the script.
-INPUT_FOLDER = Path(r"C:\Users\dcaanter\Desktop\PDFsToConvert")
-OUTPUT_FOLDER = Path("ConvertedVault")
+INPUT_FOLDER = Path(r"C:\Users\dcaanter\Desktop\pdf2md\PDFsToConvert")
+SCRIPT_FOLDER = Path(__file__).resolve().parent
+OUTPUT_FOLDER = SCRIPT_FOLDER / "ConvertedVault"
 
 # Safety limits for the first prototype.
-MAX_FILE_SIZE_MB = 100
+MAX_FILE_SIZE_MB = 300
 MAX_PAGE_COUNT = 300
 
-LOG_FILE_NAME = "conversion_log.txt"
+LOG_FILE_NAME = "_conversion_log.md"
 NO_TEXT_NOTE = "[No extractable text found on this page.]"
 
 

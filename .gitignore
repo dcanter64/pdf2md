@@ -14,8 +14,10 @@ dist/
 *.egg-info/
 
 # Local output
+PDFsToConvert/
 ConvertedVault/
 conversion_log.txt
+_conversion_log.md
 
 # Editor and OS files
 .idea/
