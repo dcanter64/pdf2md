@@ -42,7 +42,15 @@ OUTPUT_FOLDER = Path("ConvertedVault")
 
 ## Run
 
-With the virtual environment activated:
+On Windows, double-click:
+
+```text
+run_pdf2md.bat
+```
+
+The batch file creates `.venv` if needed, installs dependencies, creates `PDFsToConvert` and `ConvertedVault`, then runs the converter. Put PDFs in `PDFsToConvert` before running it.
+
+Or, with the virtual environment activated:
 
 ```powershell
 python convert_folder.py

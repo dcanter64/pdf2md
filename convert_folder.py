@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import re
 from datetime import date
 from pathlib import Path
@@ -7,9 +8,8 @@ from pathlib import Path
 import fitz
 
 
-# Edit these paths before running the script.
-INPUT_FOLDER = Path(r"C:\Users\dcaanter\Desktop\pdf2md\PDFsToConvert")
 SCRIPT_FOLDER = Path(__file__).resolve().parent
+INPUT_FOLDER = SCRIPT_FOLDER / "PDFsToConvert"
 OUTPUT_FOLDER = SCRIPT_FOLDER / "ConvertedVault"
 
 # Safety limits for the first prototype.
@@ -105,27 +105,45 @@ def convert_pdf(pdf_path: Path, output_folder: Path) -> tuple[bool, str]:
         return False, f"Skipped: {type(exc).__name__}: {exc}"
 
 
-def write_log(log_path: Path, log_entries: list[str]) -> None:
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Convert PDFs in a folder to Markdown files.")
+    parser.add_argument(
+        "--input",
+        type=Path,
+        default=INPUT_FOLDER,
+        help=f"Folder containing PDFs. Defaults to {INPUT_FOLDER}",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=OUTPUT_FOLDER,
+        help=f"Folder for Markdown output. Defaults to {OUTPUT_FOLDER}",
+    )
+    return parser.parse_args()
+
+
+def write_log(log_path: Path, log_entries: list[str], input_folder: Path, output_folder: Path) -> None:
     header = [
         "pdf2md conversion log",
         f"Converted on: {date.today().isoformat()}",
-        f"Input folder: {INPUT_FOLDER}",
-        f"Output folder: {OUTPUT_FOLDER}",
+        f"Input folder: {input_folder}",
+        f"Output folder: {output_folder}",
         "",
     ]
     log_path.write_text("\n".join(header + log_entries) + "\n", encoding="utf-8")
 
 
 def main() -> None:
-    input_folder = INPUT_FOLDER.expanduser()
-    output_folder = OUTPUT_FOLDER.expanduser()
+    args = parse_args()
+    input_folder = args.input.expanduser().resolve()
+    output_folder = args.output.expanduser().resolve()
 
     print("pdf2md prototype converter")
     print(f"Input folder: {input_folder}")
     print(f"Output folder: {output_folder}")
 
     if not input_folder.exists() or not input_folder.is_dir():
-        print("Input folder does not exist. Edit INPUT_FOLDER near the top of convert_folder.py.")
+        print("Input folder does not exist. Create it or pass a folder with --input.")
         return
 
     output_folder.mkdir(parents=True, exist_ok=True)
@@ -133,7 +151,7 @@ def main() -> None:
 
     if not pdf_files:
         print("No PDF files found.")
-        write_log(output_folder / LOG_FILE_NAME, ["No PDF files found."])
+        write_log(output_folder / LOG_FILE_NAME, ["No PDF files found."], input_folder, output_folder)
         return
 
     print(f"Found {len(pdf_files)} PDF file(s).")
@@ -157,7 +175,7 @@ def main() -> None:
     print(summary)
     log_entries.append("")
     log_entries.append(summary)
-    write_log(output_folder / LOG_FILE_NAME, log_entries)
+    write_log(output_folder / LOG_FILE_NAME, log_entries, input_folder, output_folder)
     print(f"Log written to {output_folder / LOG_FILE_NAME}")
 
 
